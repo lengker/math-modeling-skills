@@ -161,12 +161,3 @@ math-modeling-skills/
 | `pdf` | PDF 合并导出 |
 
 ---
-
-## 更新亮点（v1.5.0）
-
-- **新增 `conceptual-framing.md`（概念升维与理论命名体系）**：从单纯给模型起缩写升级为「痛点悖论 → 现象命名 → 机制对立/反直觉指标反转/自定义指标 → 目录与全篇闭环」四层框架，配套「三锚定律」（数学锚 + 证据锚 + 叙事锚）、A–F 题专属概念词典、国赛/美赛尺度边界与 2026 MCM C 题实战复盘（已脱敏）。
-- **打通双 Skill 概念与日志闭环**：`solver` 阶段 1 新增核心数学矛盾/主悖论雏形提炼，阶段 4 新增 `Concept Map` 与 AI 使用日志传递给 `paper`；`de-ai-writing.md` 新增「真概念 vs 伪高大上」护城河协议。
-- **新增 M→F/O 防扣分核查与现代 C 题方法补齐**：`self-review-framework.md` 新增概念-数学锚定检查及「方法声明/指标口径/符号记号/CSV 实体/配图拼写」五项一致性核查；补齐贝叶斯/MCMC 诊断（$\hat{R}/n_{\text{eff}}/\text{PPC}/\text{LOO-IC}$）、Dirichlet+Sigmoid 软松弛 HMC、反事实仿真、残差去偏与反直觉 $R^2$ 解读。
-- **修复多处内部矛盾与过期规范**：统一 COMAP 25 页上限（含 Appendix）及 `Report on Use of AI` 置末不计页数规则；修复摘要 Keywords、缩进/字体、C 题 Memo 频率、`solver` frontmatter 计数（8 Cookbook / 12 Playbook）、七步结构笔误及 `README` 安装链接与多端部署说明。
-
----
