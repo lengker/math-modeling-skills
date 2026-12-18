@@ -348,9 +348,20 @@ def bayesian_sequential(x, prior_alpha, prior_beta, threshold=0.95):
     return len(x), a, b, prob
 ```
 
+### 高维约束与软松弛 HMC / NUTS（删失/淘汰反演）
+
+当观测数据是二元淘汰或排名（如只知道选手 $e$ 被淘汰：$S_e < S_i, \forall i \neq e$），需要反推落在单纯形 $\sum_{i=1}^N v_i = 1, v_i \ge 0$ 上的连续潜变量时：
+
+1. **最大熵均匀先验**：$P(V_t) = \text{Dir}(V_t \mid \boldsymbol{\alpha}=\mathbf{1}) \propto 1$（自动锁死非负且和为 1）；
+2. **Sigmoid 软惩罚松弛**：硬不等式不可微，引入陡峭系数 $\beta \gg 0$（如 $\beta=1000$）：
+   $$P(\text{Rank}_i < \text{Rank}_e \mid V_t) \approx \sigma\!\left(\beta(S_i - S_e)\right) = \frac{1}{1 + \exp(-\beta(S_i - S_e))}$$
+3. **梯度采样与诊断**：用 HMC/NUTS（Python `pymc` 或 R `rstan`）跑 **4 条独立链 × 2000 迭代（500 warm-up）**，并在论文中报告 $\hat{R} < 1.1$、$n_{\text{eff}} > 100$、Trace Plot、PPC 与 LOO-IC（详见 `../math-modeling-paper/references/model-validation.md` 方法六）。
+4. **不确定性量化**：可定义确定性指数 $CI_i = 1 - \frac{\text{Var}(v_i)}{\max_k \text{Var}(v_k)}$，常能揭示「胜者开下界方差大 vs 败者紧上界方差小」的不对称现象。
+
 ### 典型赛题
 
 - **2024B 生产决策**：利用序贯检验 + 贝叶斯更新，每一批抽样后更新良品率的后验分布，当有足够把握判断是否达标时停止抽样，最小化检测成本
+- **2026C 潜变量投票反演（MCM）**：利用 Dirichlet 先验 + Sigmoid 软惩罚 + HMC/NUTS 从每周淘汰结果重建未公开粉丝得票分布，并用反事实仿真对比排名制与百分比制
 
 ---
 

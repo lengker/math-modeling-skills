@@ -13,12 +13,16 @@
 
 ## 安装
 
+支持 **Antigravity / Codex / Claude Code** 等所有兼容 `SKILL.md` 的 AI Agent（**请保持 `math-modeling-solver` 与 `math-modeling-paper` 并列放在同一 `skills/` 目录**，以支持跨 skill 引用）。
+
 ```bash
-cd ~/.claude/skills/
-git clone https://github.com/Lupynow/math-modeling-solver.git
+git clone https://github.com/lengker/math-modeling-skills.git /tmp/math-modeling-skills
+# 例如安装到通用 ~/.agents/skills/（或 ~/.gemini/config/skills/、~/.claude/skills/）
+cp -r /tmp/math-modeling-skills/skills/math-modeling-solver ~/.agents/skills/
+cp -r /tmp/math-modeling-skills/skills/math-modeling-paper ~/.agents/skills/
 ```
 
-重启 Claude Code 即可自动加载。
+详见仓库根目录 `README.md`。
 
 ## 使用方式
 

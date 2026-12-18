@@ -1,6 +1,6 @@
 ---
 name: math-modeling-solver
-description: 数学建模竞赛解题全流程指导。覆盖国赛(CUMCM)和美赛(MCM/ICM)全部题型(A-F)，提供12种问题本质分析、95+场景模型决策矩阵、5本算法Cookbook、11本完整例题Playbook、22个Python+7个MATLAB可运行代码模板。与math-modeling-paper形成"解题→写作"配对。当用户提及建模思路、选什么模型、怎么建模、赛题求解、粘贴赛题文本、美赛/国赛题目分析、CVaR/NSGA-II/Monte Carlo/时间序列/ANOVA/灰色关联、网络流/图论/生态建模、模型命名/Memo/Letter/Our Work流程图时，使用此skill。
+description: 数学建模竞赛解题全流程指导。覆盖国赛(CUMCM)和美赛(MCM/ICM)全部题型(A-F)，提供12种问题本质分析、95+场景模型决策矩阵、8本算法Cookbook、12本完整例题Playbook、22个Python+7个MATLAB可运行代码模板。与math-modeling-paper形成"解题→写作"配对（含Concept Map概念升维与AI日志衔接）。当用户提及建模思路、选什么模型、怎么建模、赛题求解、粘贴赛题文本、美赛/国赛题目分析、核心矛盾/悖论提炼、反事实仿真、贝叶斯HMC、CVaR/NSGA-II/Monte Carlo/时间序列/ANOVA/灰色关联、网络流/图论/生态建模、模型命名/Memo/Letter/Our Work流程图时，使用此skill。
 ---
 
 # 数学建模竞赛解题指导
@@ -56,7 +56,8 @@ description: 数学建模竞赛解题全流程指导。覆盖国赛(CUMCM)和美
    - 几何/运动学、统计推断/实验设计、网络科学/图论、生态系统/环境
 3. 明确每个子问题的：输入变量、输出目标、约束条件
 4. 分析子问题之间的数据流和递进关系
-5. 输出结构化分析结果（见下方输出格式）
+5. **（美赛强烈推荐）提炼核心数学矛盾与概念雏形**：按 `problem-decomposition.md` 第 2.5 步，把题目争议/冲突提炼为 1 个主悖论/主困境 + 1–2 个数学根因（如方差鸿沟、稀释效应、删失暗数据），作为后续模型命名与论文 `Concept Map` 的起点（国赛保持严谨学术术语，不造花哨外号）
+6. 输出结构化分析结果（见下方输出格式）
 
 **输出格式**：
 
@@ -83,6 +84,11 @@ description: 数学建模竞赛解题全流程指导。覆盖国赛(CUMCM)和美
 ### 子问题关系
 [描述数据流：问题一的输出如何成为问题二的输入]
 
+### 核心矛盾与概念雏形（美赛推荐，国赛用严谨术语）
+- 主悖论 / 主矛盾：[例：The "Jerry Rice Paradox" — 低技高流胜出]
+- 数学根因：[例：Variance Gap（σ_V² ≫ σ_G²）+ Dilution Effect]
+- 待验证反直觉假设：[1 句，供阶段 3 跑完结果后检验]
+
 ### 整体建模流程图（文字描述）
 问题一([本质类型]) → [中间结果] → 问题二([本质类型]) → [中间结果] → 问题三([本质类型])
 ```
@@ -100,7 +106,7 @@ description: 数学建模竞赛解题全流程指导。覆盖国赛(CUMCM)和美
 **自动加载**：`../math-modeling-paper/references/literature-review.md`（跨 skill 读取，仅加载第一部分「文献检索」，不展开全文）
 
 **🚨 硬性上限（防止无限搜索，必须遵守）**：
-- **最多执行 5 次 WebSearch 调用**（不是每个检索式都搜，是总共 5 次）
+- **最多执行 5 次联网搜索调用（WebSearch / search_web）**（不是每个检索式都搜，是总共 5 次）
 - **找到 5-8 篇高度相关论文后立即停止**，不需要穷尽所有检索式
 - **T2/T3 回退仅在用户明确要求时执行**，不要自动级联回退
 - **如果前 3 次搜索已经找到满意结果，直接跳到步骤 4 整理证据，不再继续搜**
@@ -207,7 +213,8 @@ description: 数学建模竞赛解题全流程指导。覆盖国赛(CUMCM)和美
 - 图论/网络类 → `cookbook-network.md`
 - 聚类/分组类 → `cookbook-clustering.md`
 - 博弈/策略类 → `cookbook-game-theory.md`
-- 美赛 D/E/F 题或涉及网络科学/生态/政策 → `mcm-specific-guide.md`
+- 美赛（尤其是概念命名、D/E/F 题或 C 题 Memo）→ `mcm-specific-guide.md` 与跨 skill `../math-modeling-paper/references/conceptual-framing.md`
+- **数据预处理领域原则**：动手写清洗代码前，区分「结构零（Structural Zeros→填 0）」与随机缺失（MCAR），以及「有效极端异常值（真实低分惩罚→论证后保留）」与录入错误
 
 **步骤**：
 
@@ -263,10 +270,12 @@ Steps:
 **步骤**：
 
 1. 按 paper-bridge.md 的映射表，将各阶段输出重组为论文章节片段
-2. 公式统一用 LaTeX 格式（`$$ $$` 或 `$ $`）
-3. 结果数据以 Markdown 表格给出
-4. 伪代码统一用 algorithmic 风格
-5. 输出 `[PAPER_READY]` 切换信号
+2. 公式统一用 LaTeX 格式（`$$ $$` 或 `$ $`），确保符号与 Notations 表 100% 一致
+3. 结果数据以 Markdown 表格给出，并注明**精确统计口径**（如区分「淘汰顺序复现率」与「缺失值恢复率」）
+4. **（美赛必做）整理 `Concept Map（概念命名清单）`**：把阶段 1–3 沉淀的 1 个主悖论 + 3–6 个核心派生概念，逐一绑定数学锚与证据锚（见 `../math-modeling-paper/references/conceptual-framing.md`）
+5. **实体核验与 AI 日志**：用代码核实所有点名案例（人物/赛季/年份/地区）与原始 CSV 一致；汇总本轮关键 AI 使用记录（工具+版本+日期+Query+核验方式），供 `Report on Use of AI` 使用
+6. 伪代码统一用 algorithmic 风格
+7. 输出 `[PAPER_READY]` 切换信号
 
 **输出格式**：
 
@@ -322,4 +331,4 @@ Steps:
 - `references/cookbook-game-theory.md` — 博弈论建模手册（静态/动态/演化博弈/Nash均衡/Stackelberg）
 - `references/playbooks/` — 12 本完整例题端到端走通（国赛：物理机理/调度优化/策略博弈/ML分类/ML回归/评价决策/路径规划/数据洞察/几何运动学；美赛：网络科学/环境科学/政策分析）
 - `references/code-templates/` — Python & MATLAB 可运行代码模板（22 个 Python + 7 个 MATLAB）
-- **跨 skill**：`../math-modeling-paper/references/literature-review.md` — 文献检索策略、综述写作、引用格式、参数溯源（阶段1.5自动加载）
+- **跨 skill**：`../math-modeling-paper/references/literature-review.md`（阶段1.5文献检索）、`../math-modeling-paper/references/conceptual-framing.md`（美赛四层概念升维与三锚定律，请保持两个 skill 并列安装在同一 `skills/` 目录下）

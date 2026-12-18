@@ -55,11 +55,13 @@ Keywords: Olympic Medal Prediction, Tobit Model, Bayesian Change-Point Detection
 
 **1.1 Problem Background**（0.5-1页）：问题域的介绍。**放一张问题场景照片/示意图**（如灯塔照片、奥运五环、雨林图片）——几乎每篇 Outstanding 论文都这么做。引用已有研究建立学术语境。
 
-**1.2 Restatement of the Problem**（0.5页）：用 bullet points 列出每个 Task 的核心要求。每个 bullet 1-2 句话。
+**1.2 Motivation: Extracting the Core Mathematical Paradox**（0.3-0.5页，**强烈推荐**）：不要把 Introduction 写成题干翻译！在此把现实争议/痛点升维为 **1 个核心悖论 + 1–2 个可量化的数学根因**（如 *The "Variance Gap"*：低方差专家分 vs 高方差幂律公众票；*The "Dilution Effect"*：线性加权下高熵淹没低熵）。详见 `conceptual-framing.md`。
 
-**1.3 Literature Review**（0.5页，约 60% 论文包含）：简要总结相关方法的研究现状。**不需要深度文献综述**——引用 3-6 篇足够，核心是说明「现有方法的局限 → 你的方法的定位」。如果篇幅紧张，可并入 1.1。
+**1.3 Restatement of the Problem**（0.5页）：用 bullet points 列出每个 Task 的核心要求。每个 bullet 1-2 句话。
 
-**1.4 Our Work**（0.5页，近乎必须）：用流程图展示整体建模 pipeline。流程图要用英文标注，展示各个模型之间的关系和数据流。**这是 Outstanding 论文的标志性特征之一。**
+**1.4 Literature Review**（0.5页，约 60% 论文包含）：简要总结相关方法的研究现状。**不需要深度文献综述**——引用 3-6 篇足够，核心是说明「现有方法的局限 → 你的方法的定位」。如果篇幅紧张，可并入 1.1。
+
+**1.5 Our Work**（0.5页，近乎必须）：用流程图展示整体建模 pipeline。流程图要用英文标注，展示各个模型之间的关系和数据流。**这是 Outstanding 论文的标志性特征之一。**（生成后务必逐个核对子图编号与英文拼写，避免 AI/人工绘图出现重复标签或拼错词。）
 
 ### Assumptions and Justifications（1-2页）
 
@@ -87,7 +89,7 @@ Keywords: Olympic Medal Prediction, Tobit Model, Bayesian Change-Point Detection
 3. Feature Engineering（derived variables, transformations）
 4. Exploratory Data Analysis (EDA)：summary statistics, correlation matrix, initial visualizations
 
-**关键**：每种处理都要说明 WHY，不只是 WHAT。
+**关键**：每种处理都要说明 WHY，不只是 WHAT。特别注意区分**结构零（Structural Zeros，如淘汰/停产导致的缺失，应填 0 而非均值）**与随机缺失（MCAR），以及**有效极端异常值（如评委真实严厉低分，应明确论证后保留而非盲目 IQR 删点）**。
 
 ### Model Building（每个模型4-6页）
 
@@ -98,7 +100,7 @@ Keywords: Olympic Medal Prediction, Tobit Model, Bayesian Change-Point Detection
 2. **Mathematical Formulation**：从问题出发推导，不是抄教科书
 3. **Algorithm**：用伪代码框（Algorithm 1, Algorithm 2...）展示求解过程
 4. **Implementation**：关键参数设置和实现细节
-5. **Results**：表格+图表+分析
+5. **Results & Conceptual Naming**：表格+图表+分析。从图表中提炼 1–2 个有数学锚定的现象/机制概念（如 *Uncertainty Principle / "Survivor's Fog"*、*"Amplifier vs. Equalizer" Paradigm*、*"R-Squared Paradox"*），详见 `conceptual-framing.md`。
 6. **Validation**：本模型的局限性检查（可以引用后面 Sensitivity Analysis 章节）
 
 **关于模型深度**：美赛评委偏好多模型融合而非单一方法。如果你的某个 Task 只用了"paired t-test"，考虑升级为 DID（双重差分）、2SLS（两阶段最小二乘）、或 Bayesian structural time series。
@@ -138,18 +140,19 @@ Keywords: Olympic Medal Prediction, Tobit Model, Bayesian Change-Point Detection
 
 格式统一（推荐 APA 或 IEEE）。
 
-### AI Usage Report（1页）
+### Report on Use of AI（独立置于整篇 PDF 最末页，不计入 25 页上限）
 
-2024 年起美赛要求汇报 AI 工具使用情况。首届约 37% 的论文包含此章节，2025 年已接近普遍包含（接近 100%）。典型内容：
-- 列出 AI 工具名称和版本（如 ChatGPT-4o, Nov 2023 version）
-- 逐条记录查询内容和 AI 输出
-- 常见用途：写作润色、LaTeX 代码生成、概念解释、代码片段
+COMAP 明确要求：无论是否使用 AI，正文解决方案（含 Summary Sheet、目录、正文、参考文献、Memo/Letter、Appendix）**总上限均为 25 页**。若使用了 AI 工具，**必须**在整篇 PDF 末尾（Appendix 之后）新增 `Report on Use of AI`（**无页数限制、不计入 25 页上限**）：
+- **工具名称、版本与日期**（如 `Google Gemini (Feb 2026, Gemini-3.0 Pro)`）
+- **核心查询（Query）与输出（Output）**：若仅用于中译英翻译，无需粘贴全文输入，如实说明翻译用途即可
+- **人工核验闭环（关键）**：每条输出后简述团队如何编译检查、在官方 CSV 上复测或人工校对
+- **页码隔离（LaTeX）**：在正文/附录末尾放 `\label{MainLastPage}`，正文页眉用 `Page \thepage\ of \pageref{MainLastPage}`，AI 报告页使用独立页眉 `Team # XXXX | Report on Use of AI`
 
-如果没有使用 AI，写明「No AI tools were used in this article」即可。
+> **实战习惯**：比赛期间建一个 `ai-usage-log.md` 随用随记关键 Prompt，不要在 Day 4 凌晨凭空补编。如果没有使用 AI，可声明 `No AI tools were used in this report.`
 
 ### Memorandum / Letter（如有，1-2页）
 
-部分年份美赛要求写备忘录（B/D/E/F 题常见）。详细格式和模板见 `memo-writing.md`。
+部分年份美赛要求写备忘录（B-F 题，**含近年 C 题**，常见）。详细格式和模板见 `memo-writing.md`。
 
 核心要点：
 - 受众是决策者，**不出现数学公式**

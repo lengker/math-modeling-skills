@@ -13,7 +13,7 @@
 | E 题（生态/可持续） | 中 | 农场主、NGO |
 | F 题（社会政策） | 中 | 政策制定者、执法机构 |
 | A 题（硬科学） | 极低 | — |
-| C 题（数据科学） | 极低 | — |
+| C 题（数据科学） | **中–高**（近年高频要求） | 教练组、组委会、节目执行制片人、平台管理层 |
 
 ---
 
@@ -50,6 +50,7 @@ VI.  Limitations & Next Steps — 模型局限性和后续工作（2-3 句）
 - **不写公式**：Memo 是给非技术决策者看的，不出现数学公式
 - **量化但口语化**：「carbon emissions reduced by 23.7%」而非「the optimization function achieved a minimum at...」
 - **一条建议一句话**：每条建议独立成行，方便快速阅读
+- **复用核心概念**：把正文 `conceptual-framing.md` 提炼的主悖论和非技术隐喻（如 *"Amplifier vs. Equalizer"*、*"Performance Premium"*）自然带入 Memo，让决策者 30 秒记住你的洞察
 - **1-2 页**：再重要也不超过 2 页
 
 ### 实例（2024 B 题 — 致希腊政府）

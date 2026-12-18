@@ -1,6 +1,6 @@
 ---
 name: math-modeling-paper
-description: 数学建模竞赛论文写作全流程指导。覆盖国赛(CUMCM)和美赛(MCM/ICM)，从论文结构规划、各章节撰写、模型检验、参考文献规范到最终格式检查。与math-modeling-solver形成"解题→写作"配对——可接收solver输出的论文草稿片段直接展开写作。当用户提及数学建模论文写作、建模比赛、国赛/美赛/电工杯/亚太杯/深圳杯/华为杯论文、CUMCM、MCM/ICM、数模论文结构、摘要写作、模型检验、灵敏度分析、latex建模模板、word建模排版、Memo/Letter写作、模型命名、Our Work流程图，或需要写/修改/优化/检查建模论文的任何部分时，都必须使用此 skill。
+description: 数学建模竞赛论文写作全流程指导。覆盖国赛(CUMCM)和美赛(MCM/ICM)，从论文结构规划、概念升维与理论命名、各章节撰写、模型检验、去AI味润色、四轮自审到最终格式检查。与math-modeling-solver形成"解题→写作"配对——可接收solver输出的论文草稿片段与Concept Map直接展开写作。当用户提及数学建模论文写作、建模比赛、国赛/美赛/电工杯/亚太杯/深圳杯/华为杯论文、CUMCM、MCM/ICM、数模论文结构、摘要写作、概念提炼/悖论命名/学术包装、模型检验、灵敏度分析、latex/overleaf建模模板、word建模排版、Memo/Letter写作、模型命名、Our Work流程图、AI使用报告，或需要写/修改/优化/检查建模论文的任何部分时，都必须使用此 skill。
 ---
 
 # 数学建模竞赛论文写作
@@ -32,7 +32,7 @@ description: 数学建模竞赛论文写作全流程指导。覆盖国赛(CUMCM)
 
 根据比赛类型加载详细指南：
 - 国赛 → 读取 `references/cumcm-guide.md`
-- 美赛 → 读取 `references/mcm-icm-guide.md`
+- 美赛 → 读取 `references/mcm-icm-guide.md` 与 `references/conceptual-framing.md`（概念升维与理论命名：将痛点、现象、机制与指标提炼为有数学锚定的学术概念，如悖论/鸿沟/溢价/对立范式）
 
 必读：
 - 文献查阅/综述写作 → 读取 `references/literature-review.md`（模型选择理由、参数溯源、引用格式必须有文献支撑）
@@ -44,6 +44,7 @@ description: 数学建模竞赛论文写作全流程指导。覆盖国赛(CUMCM)
 - 确定题型策略 → 读取 `references/problem-type-strategies.md`
 - 图表/代码规范 → 读取 `references/figure-and-code-guide.md`
 - 美赛 Memo/Letter → 读取 `references/memo-writing.md`
+- 概念升维/悖论命名/目录润色 → 读取 `references/conceptual-framing.md`
 
 ### Step 3: 逐节指导或检查
 
@@ -94,19 +95,21 @@ description: 数学建模竞赛论文写作全流程指导。覆盖国赛(CUMCM)
 
 | 章节 | 建议篇幅 | 核心要点 |
 |------|---------|---------|
-| Summary Sheet | 1页 | 英文，hook句+量化结果全覆盖 |
-| Table of Contents | 0.5页 | 自动生成 |
-| Introduction | 2-3页 | Background + Restatement + Literature Review + Our Work 流程图 |
-| Assumptions & Notations | 1-2页 | 5-6条，每条有 Justification |
-| Data Processing | 1-2页 | 独立成章，方法+理由 |
-| Model 1-3 (per task) | 每模型4-6页 | 每个模型起名字+缩写，含算法伪代码 |
-| Sensitivity Analysis | 1-3页 | 多方法验证，独立或嵌入均可 |
+| Summary Sheet | 1页 | 英文，主悖论/Hook 句 + 核心概念 + 量化结果全覆盖 + Keywords（5-8个） |
+| Table of Contents | 0.5-1页 | 自动生成，标题尽量体现"动作: 核心概念" |
+| Introduction | 2-3页 | Background + **Motivation（数学矛盾提炼）** + Restatement + Literature Review + Our Work 流程图 |
+| Assumptions & Notations | 1-2页 | 4-6条，每条有 Justification；核心符号三线表 |
+| Data Processing | 1-2页 | 独立成章，说明方法 + 领域理由（如结构零 vs 异常值保留） |
+| Model / Task 1-4 | 每任务3-5页 | 每个模型起名字+缩写，沉淀 1-2 个带数学锚的现象/机制概念 |
+| Sensitivity Analysis | 1-3页 | 多方法验证（参数/噪声/收敛/信息准则），独立或嵌入均可 |
 | Strengths & Weaknesses | 1页 | 针对本模型的具体评价 |
-| References | 1页 | ≥5条，期刊为主 |
-| AI Usage Report | 1页 | 声明 AI 工具使用 |
-| Appendix | 按需 | 代码 |
+| Conclusion | 0.5页 | 回扣主悖论，给出核心量化结论与适用边界 |
+| References | 0.5-1页 | ≥5条，期刊为主，正文与列表一一对应 |
+| Memorandum / Letter | 1-2页（按题） | B-F 题（含近年 C 题）常见，去公式化、复用核心概念 |
+| Appendix | 按需（计入上限！） | 仅在总页数充裕时放精简代码/长表，**勿因代码挤爆 25 页** |
+| Report on Use of AI | 独立置于文末 | **必须放在整篇 PDF 最后，不计入 25 页上限**，不限页数 |
 
-正文总篇幅：25-26页
+> **COMAP 页数硬规**：Solution（含 Summary Sheet、目录、正文、参考文献、Memo/Letter、Appendix）**总计 ≤ 25 页**；`Report on Use of AI` 独立附于文末且**不计入 25 页上限**（页眉 `Page X of Y` 的分母 `Y` 应排除 AI 报告）。
 
 ---
 
@@ -199,7 +202,7 @@ description: 数学建模竞赛论文写作全流程指导。覆盖国赛(CUMCM)
 
 这是正文核心，每个子问题按以下结构展开：
 
-**标准六步结构**：
+**标准七步结构**：
 1. 问题目标（这段要解决什么）
 2. 模型选择理由（为什么是这个模型，不是别的）
 3. 模型公式（从问题出发推导，不是抄教科书）
@@ -214,7 +217,7 @@ description: 数学建模竞赛论文写作全流程指导。覆盖国赛(CUMCM)
 
 **红线 3：代码和论文必须一致。** 论文中声称的方法必须在代码中实现。声称用 XGBoost 就写 XGBoost，不能代码跑的是线性回归。
 
-**美赛额外要求**：每个模型起一个创意名称+缩写（如 HARMONIE、CHAMPS），提供算法伪代码框（Input / Output / Steps）。
+**美赛额外要求**：除给每个模型起创意名称+缩写（如 HARMONIE、CHAMPS）外，还应按 `references/conceptual-framing.md` 提炼 1–2 个带数学锚的核心现象/机制/指标概念（如 *Variance Gap*、*R-Squared Paradox*、*Performance Premium*），并在合适处提供算法伪代码框（Input / Output / Steps）。
 
 ### 9. 模型检验（冲高奖的核心）
 
@@ -271,12 +274,10 @@ description: 数学建模竞赛论文写作全流程指导。覆盖国赛(CUMCM)
 - 国家标准（如 GB 12327-1998）
 - 官方数据来源（如国家统计局、世界银行）
 
-### 13. 附录
+### 13. 附录（国赛 vs 美赛规则不同！）
 
-必须包含：
-- **完整可运行源代码**（不要只放片段）。2026 年国赛规则明确：缺少必要源程序或程序不能运行，可能被取消评奖资格。
-- 支撑材料文件列表
-- 较长的中间结果表格（可选）
+- **国赛（CUMCM）**：必须包含**完整可运行源代码**（不要只放片段）+ 支撑材料文件列表。2026 年国赛规则明确：缺少必要源程序或程序不能运行，可能被取消评奖资格。
+- **美赛（MCM/ICM）**：**Appendix 计入 25 页总上限！** 不强求塞入完整代码。若正文已达 23–25 页，果断删去附录或仅保留 1 页核心伪代码/关键表，切勿因代码超页被取消资格。
 
 **代码规范**：
 - 代码应有清晰的分节注释，标注对应哪个子问题
@@ -294,13 +295,13 @@ description: 数学建模竞赛论文写作全流程指导。覆盖国赛(CUMCM)
 |------|-----------|-------------|
 | 语言 | 中文 | 英文 |
 | 最重视 | 摘要量化结果、模型检验 | 模型创新性、多模型融合、原创新推导 |
-| 模型命名 | 不必须，可直呼算法名 | 必须有创意名称+缩写 |
+| 模型与概念命名 | 仅用严谨学术术语，忌花哨外号 | 模型有创意名+缩写，**+ 1主悖论 + 3-6个有数学锚的核心概念** |
 | 灵敏度分析 | 嵌入子问题或独立章 | 必做（1-3页，独立或嵌入均可） |
-| 参考文献 | ≥6条 | ≥5条 |
-| 文献综述 | 必须（可并入问题分析） | 近乎必须（Introduction 中必含 Literature Review）；模型选择理由必须有文献支撑 |
-| AI 使用报告 | 2024起建议 | ~37%论文包含（1页），列出工具+查询 |
+| 参考文献 | ≥6条 | ≥5条（建议 8+） |
+| 文献综述 | 必须（可并入问题分析） | 常见（~60%，可独立或并入 1.1） |
+| AI 使用报告 | 按当年赛区要求声明 | **2025+ 已成标配（只要用 AI 必附）**，置文末，**不计入 25 页上限** |
 | 流程图 | 推荐（问题分析中放整体框架图） | 近乎必须（Our Work 图，标志性特征） |
-| Memo/Letter | 不涉及 | B/D/E/F 题常见，见 memo-writing.md |
+| Memo/Letter | 不涉及 | B-F 题（含近年 C 题）常见，见 `memo-writing.md` |
 | 摘要页 | 在正文第一页 | 独立 Summary Sheet（~400-550 词） |
 | 评审侧重 | 方法正确性、结果合理性、模型检验 | 建模思路创新性、写作表达能力 |
 
@@ -316,26 +317,28 @@ description: 数学建模竞赛论文写作全流程指导。覆盖国赛(CUMCM)
 - [ ] 图表标题有足够描述性（不是"图1：结果图"）
 - [ ] 所有符号在符号说明表中出现
 - [ ] 所有引用的参考文献在正文中被标注
-- [ ] 正文字数在要求范围内（国赛<30页，美赛<25页）
+- [ ] 总页数在要求范围内（国赛正文一般 20-28 页；美赛含 Summary/目录/正文/Memo/Appendix **严格 ≤ 25 页**）
 
 ### 美赛额外检查
-- [ ] 英文拼写和语法（可用 Grammarly 检查）
-- [ ] Summary Sheet 独立一页
-- [ ] AI Usage Report 独立一页
-- [ ] 图表标题用英文
+- [ ] 英文拼写和语法（可用 Grammarly 或逐句审校检查，尤其注意流程图/配图内英文拼写）
+- [ ] Summary Sheet 独立一页且无页码
+- [ ] `Report on Use of AI` 独立置于整篇 PDF 最末页（Appendix 之后），**不计入 25 页上限**且页眉总页数排除它
+- [ ] 图表标题用英文，且使用多模态/人工逐页查看渲染 PDF 确认无文字重叠、截断或标签重复
 - [ ] 算法伪代码格式规范（Algorithm 1, 2, 3...）
+- [ ] 自造概念通过 `conceptual-framing.md`「三锚定律」（数学锚 + 证据锚 + 叙事回响）
 
 ---
 
 ## 参考资源
 
+- `references/conceptual-framing.md` — **概念升维与理论命名指南**（四层升维框架、三锚定律、悖论/隐喻/指标反转模板、A–F 题概念词典与 2026 C 题复盘）
 - `references/cumcm-guide.md` — 国赛各章节详细写法
 - `references/mcm-icm-guide.md` — 美赛各章节详细写法
 - `references/abstract-writing.md` — 摘要模板和句式（中英双语）
 - `references/model-validation.md` — 模型检验方法大全
 - `references/literature-review.md` — 文献检索策略、综述写作、引用格式、参数溯源
 - `references/common-phrases.md` — 常用学术句式（中英双语）
-- `references/problem-type-strategies.md` — A/B/C 题差异化策略
+- `references/problem-type-strategies.md` — A-F 题差异化策略
 - `references/figure-and-code-guide.md` — 图表规范与代码附录要求
 - `references/memo-writing.md` — 美赛 Memo/Letter 写作指导
 - `references/de-ai-writing.md` — 去 AI 味写作指南（八类 AI 痕迹识别 + 注入真实感 + 数模专用规范）

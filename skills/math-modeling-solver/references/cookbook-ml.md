@@ -205,3 +205,12 @@ history = model.fit(X_train, y_train, validation_data=(X_val, y_val),
 | 训练时间 | ... |
 
 选最终模型时给出理由：不只看精度，还要讨论复杂度、可解释性、过拟合风险。
+
+---
+
+## 6. 无偏特征归因、贝叶斯调参与反直觉 $R^2$ 解读（美赛加分项）
+
+- **避免盲用 Gini 重要性**：随机森林/树模型自带的 `feature_importances_`（Gini Impurity）偏向高基数（取值多）的特征。做因果/驱动归因时，优先改用 **Permutation Importance（置换重要性）** 或 **SHAP 值**（注意：论文宣称哪个就必须代码实现哪个，切勿写 SHAP 却只跑置换重要性！）。
+- **贝叶斯超参优化**：替代暴力 Grid Search，用 `optuna` / `scikit-optimize` 在高斯过程/TPE 下最小化验证集 RMSE，收敛更快且论文表述更专业。
+- **残差去偏（Bias Correction）**：若要剥离静态背景偏见（如名气/地区），仅用静态特征 $\mathbf{z}_i$（**严禁把目标相关表现分放入 $\mathbf{z}_i$，防止内生性**）训练基线 $\hat{f}(\mathbf{z}_i)$，提取残差 $\beta_{i,t} = y_{i,t} - \hat{f}(\mathbf{z}_i)$ 作为「纯粹表现溢价」。
+- **反直觉 $R^2$ 审视**：跑出低 $R^2$ 时不要机械换模型硬刷——若用「静态出身」预测「专业评委分」得到 $R_J^2 = 0.21$，而预测「公众票」得到 $R_F^2 = 0.84$，这在逻辑上反而证明了前者是 *Performance-Driven*（公正）、后者存在 *Profile-Bias*（名气偏置），可升维为 *The "R-Squared Paradox"*（见 `../math-modeling-paper/references/conceptual-framing.md`）。

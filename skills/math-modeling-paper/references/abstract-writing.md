@@ -91,9 +91,12 @@
 
 ### 标准结构
 
+> **两种 Hook 写法**：(A) **画面/修辞型**（适合 A/E 题）；(B) **悖论/矛盾锚定型**（强烈推荐给 B/C/D/F 题——开篇直接抛出 `The "[X] Paradox"`，配合 `conceptual-framing.md` 贯穿全篇）。
+
 ```
-[Hook - 1 sentence, rhetorical or vivid]
-"Even the hardest stone steps wear down over time — can we quantify centuries of foot traffic from the marks it leaves behind?"
+[Hook - 1 sentence, paradox-anchored (recommended) or vivid]
+Option A (Vivid): "Even the hardest stone steps wear down over time — can we quantify centuries of foot traffic from the marks it leaves behind?"
+Option B (Paradox): "The 'Jerry Rice Paradox' in reality TV—where massive fanbases override professional skill—compromises fairness."
 
 [Problem Statement - 1-2 sentences]
 We develop an integrated framework to model stair wear patterns, estimate historical visitor flow, and provide preservation recommendations for heritage sites.
@@ -129,6 +132,17 @@ Keywords: [6-8 technical keywords in English]
 >
 > Keywords: Olympic medal prediction; Bayesian network; LSTM; Sobol' sensitivity analysis; Bootstrap uncertainty quantification; Great Coach Effect; SHAP interpretability; Elasticity analysis
 
+### 实例 2（2026 MCM Problem C — 概念升维型 M 奖范例，已脱敏）
+
+> **写法亮点**：用 **1 个主悖论 + 5 个有数学锚的核心概念**把 4 个任务串联成一条极具张力的故事线（同时注意：摘要中每个指标口径必须与正文 100% 严格一致）。
+
+- **第 1 段（悖论破题）**：抛出 *The "Jerry Rice Paradox"*，提出融合 Bayesian Inference、Counterfactual Simulation 与 Bias-Corrected Random Forests 的框架，解耦 *"static fame"* 与 *"dynamic performance"*。
+- **Task 1（潜变量 + 原理命名）**：Bayesian Hierarchical Model + HMC 重建未观测人气，提出 *"Uncertainty Principle of Stardom"*，并给出精准口径的量化指标（如 PPC 98.7% historical elimination-order replication rate）。
+- **Task 2（机制对立范式）**：Counterfactual Simulation 对比两赛制，定义 *Divergence Indicator*（58.5% 分歧率），将 Percentage System 命名为 *"Fan Emotion Amplifier"*，Rank System 命名为 *"Skill Equalizer"*。
+- **Task 3（反直觉反转 + 金句）**：Bayesian-tuned Random Forest 揭示粉丝票高可预测（$R_F^2 = 0.84$）而评委分低相关（$R_J^2 = 0.21$），一句定调：*"judges vote for performance, while fans vote for persona."*
+- **Task 4（创新指标 + 回测战果）**：提出 Bias-Corrected Fair Play Model 与 *"Performance Premium"* 残差，历史回测将 "High-Skill/Low-Fame" 夺冠概率从 **17.6% 提升至 35.3%**。
+- **尾段（验证闭环）**：概括超参数与噪声扰动 Sensitivity Analysis + 6 个精准 Keywords。
+
 ---
 
 ## 摘要的十大常见错误
@@ -145,3 +159,5 @@ Keywords: [6-8 technical keywords in English]
 | 8 | 国赛摘要超过1页 | 格式违规 | 严格控制在1页内 |
 | 9 | 美赛没有Hook句 | 开头平淡 | 一句有修辞感的开头 |
 | 10 | 结果之间缺乏逻辑递进 | 像三个不相关的任务 | 展示问题递进和结果演变 |
+| 11 | 摘要指标口径与正文漂移 | 评委质疑严谨性 | 如正文是「98.7% 淘汰顺序复现率」，摘要勿写成「98.7% 缺失值恢复率」 |
+| 12 | 堆砌空洞概念无数学锚 | 像 AI 广告词 | 每个概念必须对应正文公式与量化结果（见 `conceptual-framing.md`） |

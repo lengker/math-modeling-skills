@@ -302,3 +302,19 @@ AI 为避免用词重复会不断替换同义词，但这在学术写作中反�
 - [ ] 有没有 `Not only... but also...`？
 - [ ] 有没有 `shed light on` / `pave the way for` / `plays a crucial role`？
 - [ ] 结尾段是否有具体数字 + 具体局限？（而非 generic future work）
+
+---
+
+## 六、边界协议：真概念升维 vs 伪高大上 AI 腔
+
+执行去 AI 味审查时，**切勿误删论文中有数学支撑的核心概念命名**（如 *The "R-Squared Paradox"*、*Performance Premium*、*Variance Gap*、*Survivor's Fog*）。请用下表区分：
+
+| 维度 | ✅ 保留：真概念升维 | ❌ 删除：伪高大上 AI 腔 |
+|---|---|---|
+| **数学锚定** | 绑定具体公式/统计量/不等式 | 无定义、无公式，删掉不损信息量 |
+| **常见载体** | 精准名词短语（首次加引号定义） | 空洞副词/动词（`crucially`, `remarkably`, `shed light on`, `pave the way`） |
+| **密度控制** | 全篇 1 主悖论 + 3–6 核心概念 | 每段堆砌 3+ 个花哨大词 |
+| **标点纪律** | 概念首次出现加引号，后文直接用 | 满屏双引号 + 每段 3 个 em dash（`—`） |
+| **名词一致** | 全文固定同一术语到底 | 在多个近义外号间反复切换 |
+
+> 完整概念命名规范与「三锚定律」见 `references/conceptual-framing.md`。
